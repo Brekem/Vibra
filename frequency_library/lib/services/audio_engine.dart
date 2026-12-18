@@ -40,7 +40,14 @@ class AudioEngine {
   Future<void> startBackground(String title, String text) =>
       _invoke('startService', {'title': title, 'text': text});
 
+  /// Cambia el texto de la notificación sin reiniciar el servicio.
+  Future<void> updateBackground(String title, String text) =>
+      _invoke('updateService', {'title': title, 'text': text});
+
   Future<void> stopBackground() => _invoke('stopService');
+
+  /// Mantiene la pantalla encendida (p. ej. mientras se escanea).
+  Future<void> keepScreenOn(bool on) => _invoke('keepScreenOn', {'on': on});
 
   Future<void> _invoke(String method, [Map<String, Object?>? args]) async {
     try {

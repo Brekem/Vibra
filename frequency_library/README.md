@@ -11,6 +11,11 @@ YouTube, para escucharlas con audífonos.
   (8), Ondas cerebrales (9, binaurales sobre una portadora de 200 Hz) y Rife (4).
 - Reproductor con visualizador animado, temporizador, volumen, favoritas,
   búsqueda y reproducción en segundo plano con notificación.
+- **Sesión guiada**: escanea el ambiente con el micrófono (30 s, bandas de
+  tercio de octava) y reparte 30/60/90 min entre las 41 frecuencias: la mitad
+  del tiempo a partes iguales y la otra mitad según cuánto le falta a la banda
+  de cada frecuencia frente a la media del ambiente. Las binaurales van al
+  final. Criterio hipotético (`lib/analysis/session_planner.dart`).
 
 Cada descripción es lo que se le atribuye popularmente, no un efecto
 comprobado; la app lo indica junto a cada frecuencia.

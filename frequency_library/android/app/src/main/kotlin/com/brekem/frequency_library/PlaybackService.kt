@@ -68,6 +68,11 @@ class PlaybackService : Service() {
             context.startForegroundService(intent)
         }
 
+        fun update(context: Context, title: String, text: String) {
+            val manager = context.getSystemService(NotificationManager::class.java)
+            manager.notify(NOTIFICATION_ID, buildNotification(context, title, text))
+        }
+
         fun stop(context: Context) {
             context.stopService(Intent(context, PlaybackService::class.java))
         }

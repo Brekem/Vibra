@@ -47,5 +47,11 @@ class FakeAudioEngine implements AudioEngine {
   Future<void> startBackground(String title, String text) async => calls.add('service:$title');
 
   @override
+  Future<void> updateBackground(String title, String text) async => calls.add('notify:$title');
+
+  @override
   Future<void> stopBackground() async => calls.add('service:stop');
+
+  @override
+  Future<void> keepScreenOn(bool on) async => calls.add('screen:$on');
 }

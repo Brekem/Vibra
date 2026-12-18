@@ -33,6 +33,12 @@ void main() {
 
     // 3. Biblioteca.
     expect(find.text('Frequency Library'), findsWidgets);
+    expect(find.text('Sesión guiada'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Solfeggio 174'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Solfeggio 174'), findsOneWidget);
 
     // Sin audífonos, al reproducir pide ponérselos.
@@ -56,6 +62,11 @@ void main() {
     final player = PlayerController(engine: FakeAudioEngine(), prefs: prefs);
     await tester.pumpWidget(FrequencyLibraryApp(prefs: prefs, player: player));
     expect(find.text('Antes de empezar'), findsNothing);
+    await tester.scrollUntilVisible(
+      find.text('Solfeggio 174'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Solfeggio 174'), findsOneWidget);
     player.dispose();
   });

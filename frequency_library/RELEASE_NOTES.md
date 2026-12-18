@@ -14,6 +14,7 @@ Biblioteca de las 41 frecuencias más repetidas en videos de YouTube, con reprod
 - Detección de audífonos: si se desconectan, la reproducción se detiene.
 - Temporizador (5–60 min o sin límite), volumen, favoritas y búsqueda.
 - Sigue sonando en segundo plano; se detiene desde la notificación.
+- **Sesión guiada (nuevo):** escucha tu ambiente 30 segundos con el micrófono y arma una sesión de 30, 60 o 90 minutos que reproduce las 41 frecuencias seguidas. Las que caen en las bandas que menos suenan en tu ambiente reciben más tiempo y van primero; las binaurales van al final, de las más rápidas a las más lentas. También se puede crear sin escanear (mismo tiempo para todas). Es un criterio hipotético, sin evidencia científica.
 
 **Aviso:** no es un dispositivo médico. Las descripciones son creencias populares sin evidencia científica concluyente.
 

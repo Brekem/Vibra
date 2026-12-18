@@ -5,6 +5,7 @@ import 'app_theme.dart';
 import 'disclaimer.dart';
 import 'player_scope.dart';
 import 'player_screen.dart';
+import 'session_screen.dart';
 import 'widgets/frequency_tile.dart';
 import 'widgets/headphones_prompt.dart';
 import 'widgets/mini_player.dart';
@@ -68,7 +69,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   void _open(FrequencyItem item) {
+    // Durante una sesión guiada, la barra inferior lleva a la sesión.
+    if (PlayerScope.read(context).session != null) {
+      _openSession();
+      return;
+    }
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => PlayerScreen(item: item)));
+  }
+
+  void _openSession() {
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SessionScreen()));
   }
 
   List<FrequencyItem> _visible(Set<String> favorites) {
@@ -129,6 +139,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ),
                 const SizedBox(height: 14),
                 const HeadphonesStatus(),
+                const SizedBox(height: 14),
+                _SessionCard(onOpen: _openSession),
                 const SizedBox(height: 14),
                 TextField(
                   onChanged: (v) => setState(() => _query = v),
@@ -276,6 +288,67 @@ class _EmptyState extends StatelessWidget {
             style: const TextStyle(color: AppColors.muted, fontSize: 15),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Acceso destacado a la sesión guiada.
+class _SessionCard extends StatelessWidget {
+  const _SessionCard({required this.onOpen});
+
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final active = PlayerScope.of(context).session != null;
+    return Material(
+      borderRadius: BorderRadius.circular(22),
+      clipBehavior: Clip.antiAlias,
+      child: Ink(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [AppColors.green, AppColors.greenDark],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: InkWell(
+          onTap: onOpen,
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Row(
+              children: [
+                const Icon(Icons.auto_graph_rounded, color: Colors.white, size: 38),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        active ? 'Sesión guiada en curso' : 'Sesión guiada',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        active
+                            ? 'Toca para ver el progreso.'
+                            : 'Escanea tu ambiente y escucha las 41 frecuencias, '
+                                  'con más tiempo para las que faltan.',
+                        style: const TextStyle(color: Colors.white, height: 1.35),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded, color: Colors.white),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
