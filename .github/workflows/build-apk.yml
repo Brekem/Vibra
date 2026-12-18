@@ -2,7 +2,12 @@ name: Build release APK
 
 on:
   push:
+    paths-ignore:
+      - "frequency_library/**"
+      - ".github/workflows/build-frequency-library.yml"
   pull_request:
+    paths-ignore:
+      - "frequency_library/**"
   workflow_dispatch:
     inputs:
       version:
